@@ -5,7 +5,7 @@ Update: New domain at [www.binary.ph](https://binary.ph/mikrotik-firewall-enhanc
 Firetik is a MikroTik firewall script that blocks known malicious IP addresses using a daily-updated blocklist built from [FireHOL](https://iplists.firehol.org/) Levels 1–4:
 
 - Level 1 – the core, safest list:
-  - Fullbogons: IP ranges that should never appear on the internet (unallocated and private ranges)
+  - Fullbogons: IP ranges that should never appear on the internet (unallocated ranges)
   - Spamhaus DROP: networks controlled by spammers and cybercriminals (now includes the former EDROP list)
   - DShield: the top 20 attacking /24 networks of the last 3 days
   - Malware C&C lists: command-and-control servers used by malware
@@ -69,9 +69,9 @@ name="InstallFireholList" on-event="/system script run ReplaceFirehol" start-dat
 
 add chain=forward action=drop comment="Firehol list" connection-state=new dst-address-list=firehol
 
-#Limit the rule to your WAN (important)
+#Limit the rule to your WAN (recommended)
 
-The list includes private IP ranges, so without this step the rule can block traffic inside your own network. Open the "Firehol list" rule and set Out. Interface to your internet port (e.g. `ether1`). With multiple internet connections, create an interface list named `WAN` (Interfaces → Interface List), add your WAN ports to it, and set Out. Interface List to `WAN` instead.
+Open the "Firehol list" rule and set Out. Interface to your internet port (e.g. `ether1`). With multiple internet connections, create an interface list named `WAN` (Interfaces → Interface List), add your WAN ports to it, and set Out. Interface List to `WAN` instead.
 
 
 ![image](https://github.com/user-attachments/assets/8602f11e-8ccc-437a-a124-cb13e4fb20fc)
